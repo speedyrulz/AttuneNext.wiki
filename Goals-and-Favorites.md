@@ -32,7 +32,7 @@ Hide it with its **X** (chat tells you how to bring it back) or toggle **Goal wi
 
 ## Favorites
 
-A favorite saves **a screen together with your active filters**: scope, faction, forge level, bind, accessories, zone-exclusive, difficulty, size, rares, currency, quest-class, stock, affordable, class filter, and that screen's sort.
+A favorite saves **a screen together with your active filters**: scope, faction, forge level, bind, accessories, zone-exclusive, in bags, stats (and any/all), difficulty, size, rares, currency, quest-class, stock, affordable, class filter, and that screen's sort.
 
 ### Saving
 Go to the screen you want, set your filters, and press **Fav +** in the nav row. Chat confirms with a summary, e.g. *Favorite saved: Ulduar (25 Heroic) (Account, Horde, BoE)*.

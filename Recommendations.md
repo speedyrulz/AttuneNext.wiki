@@ -9,7 +9,7 @@ AttuneNext has two recommendation features. They have **separate options** and b
 | What it recommends | An item, or a whole run if you set a [run mode](#whole-run-mode) | Decided by the screen (see below) |
 | Options | Options → *The AttuneNext button* (also in Interface Options) | Options → *On-screen recommendations* |
 
-Both respect every active [filter](Filters-and-Sorting) (scope, faction, forge level, bind, accessories, class, difficulty, size, …) and share one [ignore list](#the-ignore-list). Picks are computed in the background and cached, so pressing the button is instant. Right after login you may briefly see *"Finding your next attunement - one moment…"*.
+Both respect every active [filter](Filters-and-Sorting) (scope, faction, forge level, bind, accessories, in bags, stats, class, difficulty, size, …) and share one [ignore list](#the-ignore-list). Picks are computed in the background and cached, so pressing the button is instant. Right after login you may briefly see *"Finding your next attunement - one moment…"*.
 
 ## The AttuneNext button
 

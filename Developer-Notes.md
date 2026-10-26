@@ -26,6 +26,7 @@ Load order is the order in `AttuneNext.toc`.
 | `Settings.lua` | Interface Options panel and the minimap button |
 | `RunTimer.lua` | Retired. Not loaded by the `.toc`, safe to delete. |
 | `Textures/` | The art pack atlases (`.tga`) |
+| `docs/` | Developer documents: `HANDOFF.md` (current state and workflow) and `perf-audit/` (the v3.6.2 performance audit report, measured prototype diffs and the headless Lua harness tools). Excluded from release archives by `.gitattributes`. |
 
 Saved variables: `AttuneNextDB` (one per account). Defaults live in the `defaults` table in `Core.lua`. Missing keys, including keys inside existing sub-tables, are filled in on load.
 
@@ -58,7 +59,8 @@ Per-item predicates (bind, faction, accessory, quest-side, quest-only, quest-cha
 2. Gate items in `Engine.Eligible` (or the relevant list builder).
 3. If it reads a new per-item predicate, add that predicate to `NeededPredicates()` in `Engine.lua`. Otherwise the [filter-aware warm-up](Performance-and-Caching#filter-aware-warm-up) won't pre-compute it and the first render after enabling it computes inline.
 4. Add a chip in `UI.lua` (`Chip(...)`, visibility in `UI.Render`) and an entry in `UI.FilterDefs` for the simple window.
-5. Add the key to `FILTER_FIELDS` in `UI.lua` so favorites save it.
+5. Add the key to `FILTER_FIELDS` in `UI.lua` so favorites save it, and a phrase to `FilterSummary` so the favorite's description shows it.
+6. If it also counts in What's Left, apply it in `Engine.ScopeLeft` too.
 
 ## Custom quest restrictions
 
@@ -66,7 +68,7 @@ Synastria-custom quests aren't in the generated race/class data. Add bitmasks to
 
 ## Testing offline
 
-The addon code can be loaded with a standalone Lua interpreter against a mock WoW API for logic tests. Two lessons from doing that:
+The addon code can be loaded with a standalone Lua interpreter against a mock WoW API for logic tests. `docs/perf-audit/tools/` has the headless harness (Lua 5.1 through Python `lupa`) and the equivalence checkers used for the v4.0.0 scan rewrite. Two lessons from doing that:
 - Stub only PascalCase keys as widget methods. A catch-all stub makes guards like `if not b.anxPlate then create() end` see a truthy value and skip creating things.
 - A mock can't reproduce frame layout, taint or the custom client's button skinning. Offline green is necessary, not sufficient. Always check in game.
 

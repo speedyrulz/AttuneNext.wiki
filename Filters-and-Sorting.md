@@ -4,6 +4,8 @@ Filters are the chips under the top bar. Each chip shows its **current value**, 
 
 Almost every filter is **global**: it changes the counts at *every* level of the menu, not just the final item list. With *BoE only* on, the dungeon list already shows how many Bind-on-Equip pieces each dungeon has left, without drilling in.
 
+When the chips need a **third row** (for example a Prestige character on a vendor or raid screen), the list moves down one row to make room instead of being covered.
+
 Filters are saved between sessions. **Reset all filters** in [Options](Options) puts every filter and sort back to its default. [Favorites](Goals-and-Favorites#favorites) save a screen *with* its filter set.
 
 ## Summary
@@ -16,6 +18,8 @@ Filters are saved between sessions. **Reset all filters** in [Options](Options) 
 | [Bind](#bind): Both binds / BoP only / BoE only | Both | Everywhere |
 | [Accessories](#accessories): On / Off | On | Everywhere |
 | [Zone-exclusive](#zone-exclusive): On / Off | Off | Everywhere |
+| [In bags](#in-bags): Show / Hide | Show | Everywhere |
+| [Stats](#stats): Any / picked stats | Any | Everywhere (opens a picker) |
 | [Class](#class-prestige-mode): All / a class | All | Everywhere, only with Prestige mode on |
 | [Difficulty](#difficulty-and-size): Any / Normal / Heroic / Mythic | Any | Dungeon and raid selection screens |
 | [Raid size](#difficulty-and-size): Any / 10-man / 25-man | Any | Raid selection screens |
@@ -57,6 +61,40 @@ Cloaks, rings, necklaces and trinkets aren't restricted by armor type, so *any* 
 
 ## Zone-exclusive
 When **On**, every level only counts and shows items that drop **nowhere but a single zone**. Great for prioritising a lockout: you can see from the dungeon list how many exclusive items each place still has.
+
+## In bags
+*Added in v3.6.1.*
+
+**In bags: Hide** drops items you already **carry but haven't attuned yet** from every list, count, recommendation and filtered nameplate. You've looted them, so there's nothing left to chase. "Carry" means your bags, your bank (including bank bags) or equipped. The resource bank isn't checked.
+
+It updates by itself as you loot, bank or equip things. The default is **Show**.
+
+## Stats
+*Added in v4.1.0.*
+
+Click the **Stats** chip to open a picker and tick the stats you want. Every list, count, recommendation and filtered nameplate then shows only gear carrying them. There are 21 to choose from:
+
+| | | |
+|---|---|---|
+| Strength | Agility | Stamina |
+| Intellect | Spirit | Attack Power |
+| Spell Power | Hit | Critical Strike |
+| Haste | Expertise | Armor Penetration |
+| Spell Penetration | Mana per 5 sec | Defense |
+| Dodge | Parry | Block |
+| Resilience | Health per 5 sec | Gem sockets |
+
+At the top of the picker:
+- **Show gear with:** switches between **any** of the picked stats (Haste *or* Crit) and **all** of them (Haste *and* Crit).
+- **Clear all** turns the filter off.
+
+Click the chip again (or **Back**) to close the picker. The chip shows your pick: *Stats: Any*, *Stats: Haste*, or *Stats: 3 (any)*.
+
+How stats are read:
+- From the item itself, with the client's `GetItemStats`. Older items with separate melee/ranged/spell ratings count toward the combined stat (melee hit counts as Hit, and so on). Attack Power includes ranged and feral attack power; Spell Power includes the old spell damage and healing stats; Block includes block value.
+- **Random-enchant gear** ("of the Bear") matches on its **base stats only**.
+- An item **your client hasn't cached yet stays hidden** until it is, because its stats can't be confirmed.
+- The first time you pick a stat, a background sweep reads the whole item list. Results are cached for the session, and a [Rescan](Performance-and-Caching#rescanning) clears them.
 
 ## Class (Prestige mode)
 After prestiging you attune as two classes at once. Turn on **Prestige mode** in [Options](Options) to get a **Class** chip that narrows everything to one class's gear: its armor types, learnable weapon types, its relic, and explicit "Classes: …" tooltip locks (which always win). Cloaks, rings, necks and trinkets count for every class, and items the client hasn't seen yet are never hidden.

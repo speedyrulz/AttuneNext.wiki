@@ -37,7 +37,24 @@
 |---|---|
 | `/an src <itemId>` | Print every source of an item with its source type, object type/id, drop chance, object name and zone. Handy for [reporting data issues](FAQ-and-Troubleshooting#reporting-a-data-problem). |
 | `/an reset` | Full rescan: clears every cache, including the saved scan, and rebuilds. Same as the ⟳ button. |
-| `/an perf` | Lua memory, background jobs, whether caches are warm, and cache sizes, before and after a garbage collection |
+| `/an perf` | Performance telemetry (see below) |
+| `/an perf reset` | Zero the telemetry counters, e.g. before a test |
+| `/an srcstats` | Walk the loot database in the background and print its shape: rows-per-item buckets, the heaviest items, and how many zones list them. Runs once the login scan has finished. |
 | `/an flush` | Release the item-source cache and report how much memory it freed |
 | `/an debug` | Toggle verbose debug logging (also shows quest ids on quest rows) |
 | `/an ldb [dump\|globals]` | Developer diagnostic: dumps the Leaderboards menu's frame text and related globals |
+
+### What `/an perf` reports
+
+Since v3.6.3, `/an perf` reports what the addon actually did on your client this session:
+
+- Lua memory (current, after a garbage collection, and peak), background jobs, and whether the caches are warm
+- cache sizes: sources, stats, zones, run rankings, picks, drop odds
+- frame rate, item universe size, and how long the login scan took after the server data arrived
+- the background pump: frames used, total time, the worst frame and the job that caused it, and which yield point ended the longest slice
+- source rows read per item, the heaviest item, source-cache flushes, and rows streamed without building tables
+- zone classification: items classified by zone name vs. the localized fallback, with samples of unrecognised zone names
+- client calls: tooltip scans (bind / class / faction), item cache requests, zone-fetch calls and their timing
+- deferred timers: count, total time and the slowest one, by name
+
+To measure a fresh login scan: `/an reset`, wait for it to finish, then `/an perf` and `/an srcstats`.

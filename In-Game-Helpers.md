@@ -41,7 +41,7 @@ Entering a zone or instance prints how much is left there:
 
 > **12** attunables left in **The Deadmines**
 
-It prints once per zone you enter, and follows your filters.
+It prints once per zone you enter, and follows your filters. Right after login, while caches are still cold, the count is worked out in the background, so the note (and the instance HUD) can appear a moment after you arrive.
 
 ## Instance HUD
 
@@ -69,7 +69,7 @@ Mobs that still **drop** something you haven't attuned get a **green** glow on t
 
 | Setting | Values |
 |---|---|
-| **Mark nameplates** | **Off** (standard plates) / **On** (default: anything unattuned) / **Respect filters** (only items that pass the window's filter chips) |
+| **Mark nameplates** | **Off** (standard plates) / **On** (default: anything unattuned) / **Respect filters** (only items that pass the window's filter chips, including In bags and Stats) |
 | **Attunes counted** | **Whole account** (default: marks what no character has attuned) / **This character**. Applies in On mode; Respect-filters mode follows the window's own scope chip. |
 | **Pulse the glow** | On (the mark breathes) / Off (steady glow) |
 

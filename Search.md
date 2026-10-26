@@ -23,7 +23,7 @@ Each result shows *attuned / total* so you can see at a glance whether it's wort
 
 The **Filters:** chip next to Find decides whether results respect your active [filters](Filters-and-Sorting):
 
-- **On** (default): results follow faction, bind, accessories, zone-exclusive, scope, forge level and the other filters, consistent with the rest of the addon.
+- **On** (default): results follow faction, bind, accessories, zone-exclusive, in bags, stats, scope, forge level and the other filters, consistent with the rest of the addon.
 - **Off**: shows matches your filters would hide. Use it to find something your faction/bind/difficulty filters are hiding.
 
 When matches are hidden, the results say so: *"3 item(s) match "band" but are hidden by your current filters"*.

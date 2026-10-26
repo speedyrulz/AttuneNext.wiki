@@ -20,13 +20,24 @@ Expected in **Character** scope: a lower-level or different-class character can 
 Check the [Forge Level](Filters-and-Sorting#forge-level) chip. With Titanforged or higher, attuned items still count as left until they're forged. Quest rewards can't be forged and count as done once attuned.
 
 **An item I know exists isn't listed.**
-Probably a filter: Faction, Bind, Accessories, Zone-exclusive, Class, Difficulty, My quests, or the Current level filter. [Search](Search) for it with **Filters: Off**. If it shows up then, a filter is hiding it. Bind and accessory type need the item cached by the client; a [Rescan](Performance-and-Caching#rescanning) re-checks.
+Probably a filter: Faction, Bind, Accessories, Zone-exclusive, In bags, Stats, Class, Difficulty, My quests, or the Current level filter. [Search](Search) for it with **Filters: Off**. If it shows up then, a filter is hiding it. Bind type, accessory type and stats need the item cached by the client; a [Rescan](Performance-and-Caching#rescanning) re-checks.
 
 **A dungeon or raid shows no items.**
 Difficulty data varies. If you're standing inside it, *Match my instance difficulty* is showing only your current difficulty. Otherwise run `/an src <itemId>` on a drop you know comes from there and check what zone/difficulty it reports.
 
 **Quests, World Drops and Vendors show 0 on my non-English client.**
 Fixed in v3.4.7. Update the addon.
+
+## Memory and crashes
+
+**WoW crashed at login with "Not enough memory resources".**
+Fixed in v3.6.2, and the v4.0.0 scan uses far less memory again. Update the addon.
+
+**Memory use is high with AttuneNext-Simple also installed.**
+Running both scans the loot database twice. They work side by side, but if you only use one, disable the other.
+
+**Login feels slow.**
+Update to v4.0.0 or later, which rebuilt the scan. If it's still slow, run `/an reset`, wait for the scan to finish, then `/an perf` and `/an srcstats`, and include their output in an issue.
 
 ## Recommendations
 

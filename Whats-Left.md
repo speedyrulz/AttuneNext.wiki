@@ -2,7 +2,7 @@
 
 **What's Left** (in the sidebar) is a deliberately simple report: every number on it is a *remaining* total, never an "attuned" count or a percentage.
 
-The whole report follows the **[Scope](Filters-and-Sorting#scope) chip**: *Character* shows what this character still needs, *Account* what nobody on the account has attuned yet. It also respects **Faction**, **Bind**, **Accessories**, **Zone-exclusive** and the Prestige **Class** filter. It counts **base attunes**: the Forge Level target doesn't change it, because this report counts attunes, not forge upgrades.
+The whole report follows the **[Scope](Filters-and-Sorting#scope) chip**: *Character* shows what this character still needs, *Account* what nobody on the account has attuned yet. It also respects **Faction**, **Bind**, **Accessories**, **Zone-exclusive**, **In bags**, **Stats** and the Prestige **Class** filter. It counts **base attunes**: the Forge Level target doesn't change it, because this report counts attunes, not forge upgrades.
 
 The first time you open it, the totals are worked out in the background (cards show `...` and *"working it out…"* for a moment).
 

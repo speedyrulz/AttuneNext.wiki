@@ -14,7 +14,7 @@ New here? Install it, log in and type **`/an`**. The [Getting Started](Getting-S
 - **[Installation](Installation)**: getting it into `Interface\AddOns`, and what it needs.
 - **[Getting Started](Getting-Started)**: a tour of the window: top bar, sidebar, filter chips, list, side pane.
 - **[Browsing](Browsing)**: Browse by Expansion / Content Type, each content type, item lists and the item detail page.
-- **[Filters and Sorting](Filters-and-Sorting)**: every filter chip explained (scope, faction, forge level, bind, accessories, class, difficulty, size, currency, stock, affordable, rares, quests, sort).
+- **[Filters and Sorting](Filters-and-Sorting)**: every filter chip explained (scope, faction, forge level, bind, accessories, zone-exclusive, in bags, stats, class, difficulty, size, currency, stock, affordable, rares, quests, sort).
 - **[Search](Search)**: finding items, vendors, dungeons, raids, professions and quests by name.
 - **[Recommendations](Recommendations)**: the AttuneNext button, the *Recommended* cards, whole-run mode and the ignore list.
 - **[Run Length and Speed Buff](Run-Length-and-Speed-Buff)**: how clear times weigh into recommendations.

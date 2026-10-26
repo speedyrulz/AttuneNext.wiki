@@ -46,7 +46,7 @@ While the first background scan is running, cards show placeholders and fill in 
 - The **breadcrumb** shows where you are (for example *Classic > Dungeons > The Deadmines*). Each segment is clickable and jumps straight back to that level.
 
 ### Filter chips
-Every filter is a uniform chip showing its **current value** (e.g. *Character*, *Horde*, *Both binds*) in its own color, with an icon. Hover for a tooltip, click to cycle. Only the chips that apply to the current screen are shown; the rest hide. All of them are explained on [Filters and Sorting](Filters-and-Sorting).
+Every filter is a uniform chip showing its **current value** (e.g. *Character*, *Horde*, *Both binds*) in its own color, with an icon. Hover for a tooltip, click to cycle. Only the chips that apply to the current screen are shown; the rest hide. When they need a third row, the list moves down to make room. The **Stats** chip opens a picker instead of cycling. All of them are explained on [Filters and Sorting](Filters-and-Sorting).
 
 ### Sidebar
 | Entry | Goes to |

@@ -10,6 +10,8 @@
 | Speed Buff / Dungeon Challenge times | Your own buffs inside instances |
 | Live vendor prices and stock | Merchant windows you open |
 | Custom recipe reagents | Profession windows you open |
+| Item stats (for the Stats filter) | The client's `GetItemStats` |
+| Items you carry (for In bags) | Your bags, bank and equipped items |
 
 These APIs are documented by **meh321** in the Synastria Discord and in the **SynastriaCoreLib** wiki by **imevul**.
 
