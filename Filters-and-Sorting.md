@@ -70,9 +70,9 @@ When **On**, every level only counts and shows items that drop **nowhere but a s
 It updates by itself as you loot, bank or equip things. The default is **Show**.
 
 ## Stats
-*Added in v4.1.0.*
+*Added in v4.1.0; resistances added in v4.1.1.*
 
-Click the **Stats** chip to open a picker and tick the stats you want. Every list, count, recommendation and filtered nameplate then shows only gear carrying them. There are 21 to choose from:
+Click the **Stats** chip to open a picker and tick the stats you want. Every list, count, recommendation and filtered nameplate then shows only gear carrying them. There are 26 to choose from:
 
 | | | |
 |---|---|---|
@@ -82,7 +82,9 @@ Click the **Stats** chip to open a picker and tick the stats you want. Every lis
 | Haste | Expertise | Armor Penetration |
 | Spell Penetration | Mana per 5 sec | Defense |
 | Dodge | Parry | Block |
-| Resilience | Health per 5 sec | Gem sockets |
+| Resilience | Health per 5 sec | Fire Resistance |
+| Nature Resistance | Frost Resistance | Shadow Resistance |
+| Arcane Resistance | Gem sockets | |
 
 At the top of the picker:
 - **Show gear with:** switches between **any** of the picked stats (Haste *or* Crit) and **all** of them (Haste *and* Crit).
@@ -91,7 +93,7 @@ At the top of the picker:
 Click the chip again (or **Back**) to close the picker. The chip shows your pick: *Stats: Any*, *Stats: Haste*, or *Stats: 3 (any)*.
 
 How stats are read:
-- From the item itself, with the client's `GetItemStats`. Older items with separate melee/ranged/spell ratings count toward the combined stat (melee hit counts as Hit, and so on). Attack Power includes ranged and feral attack power; Spell Power includes the old spell damage and healing stats; Block includes block value.
+- From the item itself, with the client's `GetItemStats`. Older items with separate melee/ranged/spell ratings count toward the combined stat (melee hit counts as Hit, and so on). Attack Power includes ranged and feral attack power; Spell Power includes the old spell damage and healing stats; Block includes block value. Resistances are the five schools found on gear (Fire, Nature, Frost, Shadow, Arcane); armor isn't counted as a resistance.
 - **Random-enchant gear** ("of the Bear") matches on its **base stats only**.
 - An item **your client hasn't cached yet stays hidden** until it is, because its stats can't be confirmed.
 - The first time you pick a stat, a background sweep reads the whole item list. Results are cached for the session, and a [Rescan](Performance-and-Caching#rescanning) clears them.

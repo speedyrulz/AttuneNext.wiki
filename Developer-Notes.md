@@ -77,3 +77,8 @@ The addon code can be loaded with a standalone Lua interpreter against a mock Wo
 1. Bump `ANx.VERSION` in `Core.lua` and `## Version` in `AttuneNext.toc`. A version change rebuilds every user's saved scan once.
 2. Add an entry at the top of [CHANGELOG.md](https://github.com/speedyrulz/AttuneNext/blob/main/CHANGELOG.md).
 3. Update this Wiki for any user-visible change.
+4. Commit and push to `main`, then tag and publish the release. The zip is a `git archive` of the commit with an `AttuneNext/` top folder (`docs/` is left out by `.gitattributes`), named `AttuneNext-vX.Y.Z.zip`; the release text is the version's changelog entry:
+   ```
+   git archive --format=zip --prefix=AttuneNext/ -o AttuneNext-vX.Y.Z.zip HEAD
+   gh release create vX.Y.Z AttuneNext-vX.Y.Z.zip --title vX.Y.Z --notes-file notes.md
+   ```

@@ -12,7 +12,7 @@
 3. Start WoW (or type `/reload` if you're already logged in) and tick **AttuneNext** in the AddOns list on the character-select screen.
 4. In game, type **`/an`**.
 
-On login you'll see `AttuneNext: v4.1.0 loaded. Type /attunenext or /an to open.` in chat.
+On login you'll see `AttuneNext: v4.1.1 loaded. Type /attunenext or /an to open.` in chat.
 
 ## Requirements
 
