@@ -76,9 +76,5 @@ The addon code can be loaded with a standalone Lua interpreter against a mock Wo
 
 1. Bump `ANx.VERSION` in `Core.lua` and `## Version` in `AttuneNext.toc`. A version change rebuilds every user's saved scan once.
 2. Add an entry at the top of [CHANGELOG.md](https://github.com/speedyrulz/AttuneNext/blob/main/CHANGELOG.md).
-3. Update this Wiki for any user-visible change.
-4. Commit and push to `main`, then tag and publish the release. The zip is a `git archive` of the commit with an `AttuneNext/` top folder (`docs/` is left out by `.gitattributes`), named `AttuneNext-vX.Y.Z.zip`; the release text is the version's changelog entry:
-   ```
-   git archive --format=zip --prefix=AttuneNext/ -o AttuneNext-vX.Y.Z.zip HEAD
-   gh release create vX.Y.Z AttuneNext-vX.Y.Z.zip --title vX.Y.Z --notes-file notes.md
-   ```
+3. Update the wiki pages in the repository's [`wiki/`](https://github.com/speedyrulz/AttuneNext/tree/main/wiki) folder for any user-visible change, in the same commit or pull request. The *Sync wiki* workflow copies changed pages to this Wiki when they land on `main`, so edit them there rather than here: an edit made here is overwritten the next time that page changes in `wiki/`.
+4. Push or merge to `main`. The *Tag release* workflow sees the new version in `AttuneNext.toc`, tags the commit `vX.Y.Z` and starts the *Release* workflow, which checks the tag against `AttuneNext.toc` and `Core.lua`, zips the commit with an `AttuneNext/` top folder (`docs/`, `wiki/` and `.github/` are left out by `.gitattributes`) as `AttuneNext-vX.Y.Z.zip`, and publishes the release with the version's changelog entry as its text. It fails if CHANGELOG.md has no `## vX.Y.Z` section. Pushing a `vX.Y.Z` tag by hand also starts it.
